@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Download, Monitor, Search, Smartphone } from "lucide-react";
+import { ArrowRight, Download, Monitor, Search, Smartphone } from "lucide-react";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { getAppStatusLabel, getPlatformLabel } from "@/lib/app-status";
 
@@ -54,7 +54,7 @@ export function AppsCatalog({ apps }: { apps: CatalogApp[] }) {
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 platform === f.key
                   ? "bg-teal text-white shadow-sm"
-                  : "border border-graphite/10 bg-white/60 text-graphite-600 hover:bg-white/90"
+                  : "border border-graphite/10 bg-white/65 text-graphite-600 hover:bg-white/90"
               }`}
             >
               {f.label}
@@ -85,15 +85,15 @@ export function AppsCatalog({ apps }: { apps: CatalogApp[] }) {
               <GlassCard hover className="flex h-full flex-col justify-between p-6">
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="h-14 w-14 overflow-hidden rounded-2xl border border-graphite/10 bg-white shadow-sm">
+                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl shadow-md ring-1 ring-graphite/10">
                       {app.iconUrl ? (
                         <img
                           src={app.iconUrl}
                           alt={app.name}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-teal/10 text-teal">
+                        <div className="flex h-full w-full items-center justify-center bg-teal/12 text-teal">
                           {app.platform === "WINDOWS" ? (
                             <Monitor className="h-6 w-6" />
                           ) : (
@@ -103,7 +103,7 @@ export function AppsCatalog({ apps }: { apps: CatalogApp[] }) {
                       )}
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                         app.status === "PUBLISHED" ? "status-published" : "status-coming"
                       }`}
                     >
@@ -111,7 +111,7 @@ export function AppsCatalog({ apps }: { apps: CatalogApp[] }) {
                     </span>
                   </div>
                   <div>
-                    <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-graphite group-hover:text-teal transition-colors">
+                    <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-graphite transition-colors group-hover:text-teal">
                       {app.name}
                     </h2>
                     <p className="mt-1 text-sm leading-relaxed text-graphite-500">
@@ -119,15 +119,27 @@ export function AppsCatalog({ apps }: { apps: CatalogApp[] }) {
                     </p>
                   </div>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-graphite/8 pt-3.5 text-xs text-graphite-400">
-                  <span>
+                <div className="mt-5 flex items-center justify-between border-t border-graphite/10 pt-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-graphite-600">
+                    {app.platform === "WINDOWS" ? (
+                      <Monitor className="h-3.5 w-3.5 text-graphite-400" />
+                    ) : (
+                      <Smartphone className="h-3.5 w-3.5 text-graphite-400" />
+                    )}
                     {getPlatformLabel(app.platform)}
                     {app.latestVersion ? ` · v${app.latestVersion}` : ""}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-teal">
-                    <Download className="h-3.5 w-3.5" />
-                    {app.downloadCount.toLocaleString()}
-                  </span>
+                  {app.downloadCount > 0 ? (
+                    <span className="inline-flex items-center gap-1 font-semibold text-teal">
+                      <Download className="h-3.5 w-3.5" />
+                      {app.downloadCount.toLocaleString()}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 font-semibold text-teal">
+                      Details
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  )}
                 </div>
               </GlassCard>
             </Link>

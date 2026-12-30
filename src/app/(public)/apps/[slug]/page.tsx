@@ -80,7 +80,7 @@ export default async function AppDetailPage({
       <GlassCard strength="strong" className="p-6 sm:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-5">
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-graphite/10 bg-white shadow-sm">
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[1.25rem] shadow-md ring-1 ring-graphite/10">
               {iconUrl ? (
                 <img src={iconUrl} alt={app.name} className="h-full w-full object-cover" />
               ) : (

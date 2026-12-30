@@ -24,11 +24,9 @@ export function Navbar() {
     status === "authenticated" &&
     Boolean(session?.user) &&
     !(session as { expired?: boolean } | null)?.expired;
-  const isAdmin =
-    isSignedIn && (session?.user as { role?: string } | undefined)?.role === "ADMIN";
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6">
+    <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
       <div className="matte-panel-strong mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 sm:px-5">
         <BrandMark href="/" />
 
@@ -42,8 +40,8 @@ export function Navbar() {
                 href={link.href}
                 className={`rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-teal/10 text-teal-800"
-                    : "text-graphite-500 hover:bg-graphite/5 hover:text-graphite"
+                    ? "bg-teal/12 text-teal-800"
+                    : "text-graphite-600 hover:bg-graphite/5 hover:text-graphite"
                 }`}
               >
                 {link.label}
@@ -54,24 +52,17 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           {isSignedIn ? (
-            <>
-              {isAdmin && (
-                <GlassButton href="/admin" variant="ghost" size="sm">
-                  Admin
-                </GlassButton>
-              )}
-              <GlassButton href="/account" variant="secondary" size="sm">
-                <UserCircle2 className="h-4 w-4 text-teal" />
-                {session?.user?.name?.split(" ")[0] || "Account"}
-              </GlassButton>
-            </>
+            <GlassButton href="/account" variant="secondary" size="sm">
+              <UserCircle2 className="h-4 w-4 text-teal" />
+              {session?.user?.name?.split(" ")[0] || "Account"}
+            </GlassButton>
           ) : (
             <>
               <GlassButton href="/login" variant="ghost" size="sm">
-                Sign in
+                Sign In
               </GlassButton>
               <GlassButton href="/signup" variant="primary" size="sm">
-                Create account
+                Create Account
               </GlassButton>
             </>
           )}
@@ -82,7 +73,7 @@ export function Navbar() {
           onClick={() => setOpen((p) => !p)}
           aria-expanded={open}
           aria-label="Toggle navigation menu"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-graphite/10 bg-white/70 text-graphite md:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-graphite/10 bg-white/75 text-graphite md:hidden"
         >
           {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
@@ -100,7 +91,9 @@ export function Navbar() {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className={`rounded-xl px-3.5 py-2.5 text-sm font-medium ${
-                    active ? "bg-teal/10 text-teal-800" : "text-graphite-600 hover:bg-graphite/5"
+                    active
+                      ? "bg-teal/12 text-teal-800"
+                      : "text-graphite-600 hover:bg-graphite/5"
                   }`}
                 >
                   {link.label}
@@ -109,26 +102,14 @@ export function Navbar() {
             })}
             <div className="mt-2 flex flex-col gap-2 border-t border-graphite/10 pt-3">
               {isSignedIn ? (
-                <>
-                  {isAdmin && (
-                    <GlassButton
-                      href="/admin"
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => setOpen(false)}
-                    >
-                      Admin Console
-                    </GlassButton>
-                  )}
-                  <GlassButton
-                    href="/account"
-                    variant="primary"
-                    size="sm"
-                    onClick={() => setOpen(false)}
-                  >
-                    My Profile
-                  </GlassButton>
-                </>
+                <GlassButton
+                  href="/account"
+                  variant="primary"
+                  size="sm"
+                  onClick={() => setOpen(false)}
+                >
+                  My Profile
+                </GlassButton>
               ) : (
                 <>
                   <GlassButton
@@ -137,7 +118,7 @@ export function Navbar() {
                     size="sm"
                     onClick={() => setOpen(false)}
                   >
-                    Sign in
+                    Sign In
                   </GlassButton>
                   <GlassButton
                     href="/signup"
@@ -145,7 +126,7 @@ export function Navbar() {
                     size="sm"
                     onClick={() => setOpen(false)}
                   >
-                    Create account
+                    Create Account
                   </GlassButton>
                 </>
               )}

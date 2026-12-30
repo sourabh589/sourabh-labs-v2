@@ -84,6 +84,12 @@ describe("Auth Hardening & Route Protection", () => {
     const page = readFile("src/app/(public)/apps/[slug]/page.tsx");
     expect(page).toContain('.replace(/</g, "\\\\u003c")');
   });
+
+  it("keeps admin links hidden from public Navbar and Footer and sets X-Robots-Tag", () => {
+    expect(readFile("src/components/public/Navbar.tsx")).not.toContain("/admin");
+    expect(readFile("src/components/public/Footer.tsx")).not.toContain("/admin");
+    expect(readFile("src/middleware.ts")).toContain("X-Robots-Tag");
+  });
 });
 
 describe("Schemas, Uploads, and Policy Content", () => {
