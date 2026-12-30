@@ -37,7 +37,10 @@ export default async function AdminDashboardPage() {
           </h1>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <GlassButton href="/admin/updates" size="sm">
+          <GlassButton href="/admin/apps/new" size="sm">
+            + New App
+          </GlassButton>
+          <GlassButton href="/admin/updates" variant="secondary" size="sm">
             Push App Update
           </GlassButton>
           <GlassButton href="/admin/settings" variant="secondary" size="sm">
